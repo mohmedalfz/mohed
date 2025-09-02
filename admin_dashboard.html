@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المدير</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="admin-page">
+
+    <header class="site-header admin-header-custom">
+        <div class="container header-content">
+            <div class="logo-section">
+                <img src="img/logo.svg" alt="لوجو حسام" class="logo">
+                <div class="site-title">
+                    <h1>لوحة تحكم المدير</h1>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="logout-btn" class="btn btn-danger logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <section class="product-form-section">
+            <h3 id="form-title">إضافة منتج جديد</h3>
+            <form id="add-product-form" class="product-form">
+                <div class="input-group">
+                    <label for="product-name">اسم المنتج</label>
+                    <input type="text" id="product-name" placeholder="اسم المنتج" required>
+                </div>
+                <div class="input-group">
+                    <label for="product-description">وصف المنتج</label>
+                    <input type="text" id="product-description" placeholder="وصف مختصر">
+                </div>
+                <div class="input-group">
+                    <label for="product-price">السعر ($)</label>
+                    <input type="number" id="product-price" placeholder="السعر" required step="0.01">
+                </div>
+                <div class="input-group">
+                    <label for="product-image">صورة المنتج</label>
+                    <input type="file" id="product-image" accept="image/*" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-submit-product">إضافة المنتج</button>
+            </form>
+        </section>
+
+        <section class="admin-products-list">
+            <h3>المنتجات المضافة</h3>
+            <div id="admin-product-list">
+                <p class="loading-message">جاري تحميل المنتجات...</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

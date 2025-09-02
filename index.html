@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر حسامي - إلكترونيات وهدايا</title>
+    <!-- ربط ملفات CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <!-- ربط خطوط Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <!-- ربط أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo-section">
+                <!-- ضع اللوجو الخاص بك هنا -->
+                <img src="img/logo.svg" alt="لوجو حسام" class="logo">
+                <div class="site-title">
+                    <h1>متجر حسامي</h1>
+                    <p>كل ما تحتاجه من إلكترونيات وهدايا</p>
+                </div>
+            </div>
+            <!-- قائمة التنقل الرئيسية -->
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#products">المنتجات</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#contact">تواصل</a></li>
+                    <!-- رابط صفحة تسجيل دخول المدير -->
+                    <li><a href="admin_login.html">لوحة التحكم</a></li>
+                </ul>
+            </nav>
+            <!-- أيقونات وأزرار الإجراءات -->
+            <div class="header-actions">
+                <!-- أيقونة السلة -->
+                <a href="#cart" class="cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </a>
+                <!-- زر قائمة الجوال (يظهر في الشاشات الصغيرة) -->
+                <button class="menu-toggle" aria-label="Toggle mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section - شريط تقديمي جذاب -->
+    <section class="hero">
+        <div class="container">
+            <h2>أفضل المنتجات بأسعار لا تقاوم</h2>
+            <p>اكتشف تشكيلتنا المتجددة من الإلكترونيات والهدايا المميزة.</p>
+            <a href="#products" class="btn btn-primary">تصفح المنتجات</a>
+        </div>
+    </section>
+
+    <!-- Products Section - لعرض المنتجات -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2>منتجاتنا المميزة</h2>
+            <!-- هنا ستُعرض المنتجات ديناميكيًا من ملف products.json -->
+            <div class="products-grid" id="product-list">
+                <p class="loading-message">جاري تحميل المنتجات...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section - قسم "من نحن" -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>من نحن</h2>
+            <p>متجر حسام يقدم لك تشكيلة واسعة من أحدث الأجهزة الإلكترونية والإكسسوارات والهدايا المبتكرة. نلتزم بتقديم جودة عالية وخدمة عملاء ممتازة.</p>
+            <div class="contact-links">
+                <a href="https://www.instagram.com/r.rz_" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> انستجرام</a>
+                <a href="http://wa.me/+967774744220" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> واتساب</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section - قسم "تواصل معنا" -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>تواصل معنا</h2>
+            <p>لديك استفسار أو طلب خاص؟ لا تتردد في التواصل معنا!</p>
+            <a href="http://wa.me/+967774744220" class="btn btn-secondary contact-wa-btn"><i class="fab fa-whatsapp"></i> راسلنا عبر واتساب</a>
+        </div>
+    </section>
+
+    <!-- Footer - تذييل الموقع -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-column">
+                <img src="img/logo.svg" alt="لوجو حسام" class="footer-logo">
+                <p>&copy; 2025 متجر حسامي. جميع الحقوق محفوظة.</p>
+                <p>المهندس محمد الفضلي</p>
+            </div>
+            <div class="footer-column">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#products">المنتجات</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#contact">تواصل</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>أقسام</h4>
+                <ul>
+                    <li><a href="#">🏠 الرئيسية</a></li>
+                    <li><a href="#">📱 إلكترونيات</a></li>
+                    <li><a href="#">💻 شاشات</a></li>
+                    <li><a href="#">🎧 سماعات</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal - نافذة السلة المنبثقة -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h3>سلة التسوق</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div id="cart-items">
+                <!-- ستُعرض عناصر السلة هنا -->
+                <p class="empty-cart-message">سلتك فارغة حالياً.</p>
+            </div>
+            <div class="cart-modal-footer">
+                <p>الإجمالي: <span id="cart-modal-total">0.00$</span></p>
+                <button id="checkout-modal-btn" class="btn btn-primary">تواصل للشراء</button>
+            </div>
+        </div>
+    </div>
+
+  
+    <!-- ربط ملف JavaScript الرئيسي لصفحة الزائر -->
+    <script src="js/main.js"></script>
+</body>
+</html>
+

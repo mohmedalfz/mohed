@@ -1,0 +1,204 @@
+/* Admin Panel Styles */
+body.admin-page { /* تطبيق أنماط خاصة على صفحة لوحة التحكم */
+    background-color: var(--gray-100);
+}
+
+.admin-container { /* حاوية المحتوى الرئيسي للوحة التحكم */
+    max-width: 950px;
+    margin: 40px auto;
+    background-color: var(--white-color);
+    border-radius: 15px;
+    box-shadow: var(--box-shadow-medium);
+    padding: 30px;
+    overflow: hidden; /* لمنع مشاكل التصميم */
+}
+
+/* Header خاص بلوحة التحكم */
+.admin-header-custom {
+    box-shadow: var(--box-shadow-light); /* ظل خفيف */
+    padding: 10px 0; /* مسافة أقل */
+}
+.admin-header-custom .header-content {
+    justify-content: space-between;
+}
+.admin-header-custom .site-title h1 {
+    font-size: 2rem;
+    color: var(--gray-800);
+    margin-bottom: 0;
+}
+.logout-btn { /* زر تسجيل الخروج */
+    font-size: 0.95rem;
+    padding: 10px 20px;
+}
+
+/* Admin Login Form Section */
+.admin-login-form-container { /* حاوية نموذج تسجيل الدخول */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh; /* لأخذ معظم ارتفاع الشاشة */
+}
+.login-form-wrapper { /* تصميم مربع تسجيل الدخول */
+    background-color: var(--white-color);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-medium);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+}
+.login-form-wrapper h3 {
+    margin-bottom: 25px;
+    color: var(--gray-800);
+}
+.login-form input { /* تنسيق حقول الإدخال */
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--border-radius);
+    font-family: var(--font-main);
+    font-size: 1rem;
+}
+.login-form button { /* تنسيق زر الدخول */
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+}
+.error-message { /* رسالة الخطأ */
+    min-height: 25px;
+    color: var(--danger-color);
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+.back-link { /* رابط العودة للمتجر */
+    display: block;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+}
+
+/* Add/Edit Product Form Section */
+.product-form-section {
+    background-color: var(--gray-100);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-light);
+    margin-bottom: 30px;
+}
+.product-form-section h3 {
+    margin-bottom: 25px;
+    color: var(--gray-800);
+}
+.product-form { /* شبكة حقول النموذج */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* أعمدة متجاوبة */
+    gap: 20px;
+    align-items: flex-end; /* لمحاذاة العناصر */
+}
+.product-form .input-group {
+    display: flex;
+    flex-direction: column;
+}
+.product-form label {
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--gray-700);
+}
+.product-form input[type="text"],
+.product-form input[type="number"],
+.product-form input[type="url"] { /* حقول الإدخال */
+    padding: 12px;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--border-radius);
+    font-family: var(--font-main);
+    font-size: 1rem;
+}
+.product-form input[type="file"] { /* تعديل شكل حقل رفع الملف */
+    padding: 8px;
+    border: 1px dashed var(--gray-300); /* نمط متقطع */
+    background-color: var(--gray-100);
+    cursor: pointer; /* مؤشر يد */
+}
+.product-form .full-width { /* لجعل حقل يأخذ عرض كامل */
+    grid-column: 1 / -1;
+}
+.product-form .btn-submit-product { /* زر الإضافة/التحديث */
+    grid-column: 1 / -1; /* يمتد على كامل العرض */
+    padding: 15px;
+    font-size: 1.1rem;
+}
+
+/* Admin Product List Section */
+.admin-products-list {
+    margin-top: 40px;
+}
+.admin-products-list h3 {
+    margin-bottom: 20px;
+    color: var(--gray-800);
+}
+.admin-product-item { /* تصميم عنصر منتج في لوحة التحكم */
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: var(--white-color);
+    padding: 15px 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-light);
+    margin-bottom: 15px;
+    border: 1px solid var(--gray-200);
+}
+.admin-product-item img { /* صورة المنتج في لوحة التحكم */
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--gray-200);
+}
+.admin-product-info { /* معلومات المنتج */
+    flex-grow: 1;
+}
+.admin-product-info h4 {
+    font-size: 1.15rem;
+    margin-bottom: 5px;
+    color: var(--gray-800);
+}
+.admin-product-info p {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    margin-bottom: 5px;
+}
+.admin-product-info p strong { /* تنسيق السعر */
+    color: var(--gray-700);
+}
+.admin-product-actions { /* أزرار التعديل والحذف */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.admin-product-actions button { /* تنسيق الأزرار */
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 5px;
+    color: var(--gray-500);
+    transition: color var(--transition-speed) ease;
+}
+.admin-product-actions .edit-btn:hover { color: var(--primary-color); }
+.admin-product-actions .delete-btn:hover { color: var(--danger-color); }
+
+/* Responsive Adjustments for Admin Panel */
+@media (max-width: 768px) {
+    .admin-container { padding: 20px; }
+    .admin-header-custom .header-content { flex-wrap: wrap; justify-content: center; gap: 15px; }
+    .admin-header-custom .site-title h1 { font-size: 1.8rem; }
+    .logout-btn { font-size: 0.9rem; padding: 8px 15px; }
+    .product-form { grid-template-columns: 1fr; } /* جعل الحقول تأخذ عرض كامل */
+    .product-form .btn-submit-product { grid-column: 1; }
+    .admin-product-item { flex-wrap: wrap; justify-content: center; text-align: center; }
+    .admin-product-item img { margin-bottom: 15px; }
+    .admin-product-info { width: 100%; }
+    .admin-product-actions { justify-content: center; margin-top: 10px; }
+}
+

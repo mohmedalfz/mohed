@@ -1,0 +1,477 @@
+/* Header Component */
+.site-header {
+    position: sticky; /* تثبيت الهيدر عند التمرير */
+    top: 0;
+    z-index: 1000;
+    background-color: var(--header-bg);
+    box-shadow: var(--box-shadow-light);
+    padding: 15px 0; /* مسافة علوية وسفلية */
+}
+.header-content { /* محتوى الهيدر (لوجو، قائمة، أيقونات) */
+    display: flex;
+    justify-content: space-between; /* توزيع العناصر */
+    align-items: center; /* محاذاة العناصر عموديًا */
+}
+.logo-section { /* قسم اللوجو والعنوان */
+    display: flex;
+    align-items: center;
+    gap: 15px; /* مسافة بين اللوجو والعنوان */
+}
+.logo { width: 50px; } /* حجم اللوجو */
+.site-title h1 { font-size: 1.7rem; margin-bottom: 0; color: var(--dark-color); }
+.site-title p { font-size: 0.85rem; margin-bottom: 0; color: var(--gray-600); }
+
+/* Navigation Menu */
+.main-nav ul {
+    list-style: none; /* إزالة نقاط القائمة */
+    display: flex; /* عرض العناصر بجانب بعضها */
+    gap: 25px; /* مسافة بين عناصر القائمة */
+}
+.main-nav a {
+    font-weight: bold;
+    color: var(--gray-800);
+    position: relative; /* لإضافة خط سفلي */
+    padding-bottom: 5px;
+}
+.main-nav a:hover {
+    color: var(--primary-color);
+}
+/* خط سفلي عند مرور الماوس */
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0; /* يبدأ بدون خط */
+    height: 3px;
+    background-color: var(--primary-color);
+    transition: width var(--transition-speed) ease; /* تأثير انتقال */
+}
+.main-nav a:hover::after {
+    width: 100%; /* الخط يمتد عند المرور */
+}
+
+/* Header Actions (Cart icon, menu toggle) */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.cart-icon { /* أيقونة السلة */
+    position: relative;
+    font-size: 1.6rem;
+    color: var(--gray-800);
+    cursor: pointer;
+}
+.cart-icon:hover {
+    color: var(--primary-color);
+}
+#cart-count { /* دائرة عدد المنتجات في السلة */
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    background-color: var(--danger-color);
+    color: var(--white-color);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    box-shadow: var(--box-shadow-light);
+}
+.menu-toggle { /* زر فتح قائمة الجوال */
+    display: none; /* مخفي في الشاشات الكبيرة */
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--gray-800);
+}
+
+/* Hero Section Component */
+.hero {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: 80px 0;
+    text-align: center;
+    position: relative; /* لإضافة تأثيرات */
+    overflow: hidden;
+}
+.hero::before { /* تأثير خلفية بسيط */
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to right, rgba(0, 123, 255, 0.7), rgba(0, 123, 255, 0.3));
+    z-index: 0;
+}
+.hero .container > * { /* لضمان أن المحتوى فوق التأثير */
+    position: relative;
+    z-index: 1;
+}
+.hero h2 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: var(--white-color);
+}
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+}
+
+/* Product Card Component */
+.products-grid { /* شبكة عرض المنتجات */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* أعمدة متجاوبة */
+    gap: 30px; /* مسافة بين البطاقات */
+}
+.product-card { /* تصميم بطاقة المنتج */
+    background-color: var(--white-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-medium);
+    overflow: hidden; /* إخفاء أي شيء خارج حدود البطاقة */
+    text-align: center;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    display: flex;
+    flex-direction: column; /* ترتيب العناصر عموديًا */
+    justify-content: space-between; /* لدفع الأزرار للأسفل */
+    padding-bottom: 15px;
+}
+.product-card:hover { /* تأثير عند مرور الماوس */
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.product-card .product-image {
+    width: 100%;
+    height: 220px; /* ارتفاع ثابت للصور */
+    object-fit: cover; /* لتغطية المساحة بشكل جيد */
+}
+.product-card .product-info {
+    padding: 15px;
+    flex-grow: 1; /* السماح للمعلومات بأخذ المساحة المتبقية */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.product-title {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: var(--gray-800);
+}
+.product-description {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    margin-bottom: 15px;
+    min-height: 45px; /* للحفاظ على تناسق ارتفاع الوصف */
+}
+.product-price {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* About & Contact Sections Components */
+.about-section, .contact-section {
+    text-align: center;
+}
+.about-section p, .contact-section p {
+    max-width: 700px; /* حد أقصى لعرض النص */
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+.contact-links, .contact-section .btn {
+    margin-top: 20px;
+}
+.contact-links a {
+    font-size: 1.1rem;
+    margin: 0 15px;
+}
+.contact-links i {
+    margin-left: 8px;
+}
+
+/* Footer Component */
+.site-footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text-color);
+    padding: 50px 0;
+    font-size: 0.9rem;
+}
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; /* للسماح للعناصر بالنزول لأسفل */
+    gap: 30px;
+}
+.footer-column {
+    flex: 1; /* تأخذ مساحة متساوية */
+    min-width: 220px; /* الحد الأدنى لعرض العمود */
+}
+.footer-logo {
+    width: 70px;
+    margin-bottom: 15px;
+}
+.footer-column h4 {
+    color: var(--white-color);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-column li {
+    margin-bottom: 12px;
+}
+.footer-column a {
+    color: var(--footer-text-color);
+}
+.footer-column a:hover {
+    color: var(--white-color);
+    text-decoration: underline;
+}
+
+/* Floating Cart Button Component */
+.floating-cart-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    width: 65px;
+    height: 65px;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(0,123,255,0.4);
+    display: flex; /* لعرض الأيقونة */
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    z-index: 1001; /* ليكون فوق العناصر الأخرى */
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+.floating-cart-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,123,255,0.5);
+}
+.floating-cart-btn span { /* دائرة عدد المنتجات */
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background-color: var(--danger-color);
+    color: var(--white-color);
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* Cart Modal Component (Popup Window) */
+.cart-modal {
+    display: none; /* مخفي افتراضيًا */
+    position: fixed; /* يظهر فوق كل شيء */
+    z-index: 1002; /* أعلى من الهيدر */
+    left: 0; top: 0; width: 100%; height: 100%;
+    overflow: auto; /* للسماح بالتمرير إذا كان المحتوى كبيرًا */
+    background-color: rgba(0,0,0,0.5); /* خلفية مظلمة */
+    animation: fadeIn 0.3s ease-out; /* تأثير ظهور */
+}
+@keyframes fadeIn { /* تعريف تأثير الظهور */
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.cart-modal-content { /* محتوى نافذة السلة */
+    background-color: var(--white-color);
+    margin: 8% auto; /* مسافة 8% من الأعلى */
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-medium);
+    width: 90%;
+    max-width: 600px;
+    position: relative; /* لإضافة زر الإغلاق */
+    animation: slideInFromTop 0.4s ease-out; /* تأثير دخول من الأعلى */
+}
+@keyframes slideInFromTop { /* تعريف تأثير الدخول من الأعلى */
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.cart-modal-header { /* رأس نافذة السلة */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--gray-200);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+.cart-modal-header h3 {
+    color: var(--dark-color);
+    margin-bottom: 0;
+}
+.close-modal { /* زر إغلاق النافذة */
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--gray-500);
+    cursor: pointer;
+    transition: color var(--transition-speed) ease;
+}
+.close-modal:hover {
+    color: var(--danger-color);
+}
+#cart-items { /* حاوية عناصر السلة */
+    max-height: 400px; /* ارتفاع أقصى */
+    overflow-y: auto; /* إمكانية التمرير إذا زاد المحتوى */
+    margin-bottom: 20px;
+    padding-right: 10px; /* لإظهار شريط التمرير */
+}
+.cart-item { /* تصميم عنصر واحد في السلة */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--gray-200);
+}
+.cart-item:last-child {
+    border-bottom: none; /* لا يوجد خط أسفل آخر عنصر */
+    margin-bottom: 0;
+}
+.cart-item img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--gray-200);
+}
+.cart-item-details { /* تفاصيل المنتج في السلة */
+    flex-grow: 1;
+}
+.cart-item-details h4 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    color: var(--gray-800);
+}
+.cart-item-details p {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    margin-bottom: 8px;
+}
+.cart-item-price { /* سعر المنتج في السلة */
+    font-weight: bold;
+    color: var(--primary-color);
+}
+.cart-item-quantity { /* أزرار التحكم بالكمية */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--gray-100);
+    padding: 5px 10px;
+    border-radius: var(--border-radius);
+}
+.cart-item-quantity button { /* أزرار + و - */
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--gray-600);
+    cursor: pointer;
+    padding: 0 5px;
+}
+.cart-item-quantity span { /* عرض الكمية */
+    font-weight: bold;
+    min-width: 30px;
+    text-align: center;
+}
+.cart-item-actions { /* أزرار الإجراءات (مثل الحذف) */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.cart-item-remove-btn { /* زر الحذف */
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: var(--danger-color);
+    cursor: pointer;
+}
+.cart-modal-footer { /* أسفل نافذة السلة */
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gray-200);
+    text-align: right;
+}
+.cart-modal-footer p { /* نص الإجمالي */
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: var(--gray-800);
+}
+.cart-modal-footer #cart-modal-total { /* سعر الإجمالي */
+    color: var(--primary-color);
+}
+.cart-modal-footer .btn-primary { /* زر إتمام الشراء */
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+}
+
+/* Responsive Adjustments for Components */
+@media (max-width: 768px) {
+    .header-content {
+        flex-wrap: wrap; /* تسمح للعناصر بالنزول لأسفل */
+    }
+    .logo-section {
+        order: 1; /* ترتيب اللوجو */
+        flex-grow: 1;
+    }
+    .header-actions {
+        order: 2; /* ترتيب الأيقونات */
+    }
+    .main-nav {
+        display: none; /* إخفاء القائمة العادية */
+        position: absolute;
+        top: 100%; /* أسفل الهيدر */
+        left: 0;
+        width: 100%;
+        background-color: var(--header-bg);
+        box-shadow: var(--box-shadow-light);
+        padding: 20px 0;
+    }
+    .main-nav.active {
+        display: block; /* إظهار القائمة عند تفعيلها */
+    }
+    .main-nav ul {
+        flex-direction: column; /* عرض عناصر القائمة عموديًا */
+        align-items: center;
+        gap: 15px;
+    }
+    .menu-toggle {
+        display: block; /* إظهار زر قائمة الجوال */
+    }
+
+    .hero h2 { font-size: 2.5rem; }
+    .hero p { font-size: 1.1rem; }
+    .products-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+    .floating-cart-btn { /* تعديل حجم زر السلة العائم للجوال */
+        width: 55px;
+        height: 55px;
+        font-size: 1.5rem;
+        bottom: 20px;
+        right: 20px;
+    }
+    .floating-cart-btn span { /* تعديل حجم دائرة عدد المنتجات */
+        width: 22px;
+        height: 22px;
+        font-size: 0.8rem;
+    }
+}

@@ -1,0 +1,150 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;700&display=swap');
+
+/* CSS Variables */
+:root {
+    --primary-color: #007bff; /* أزرق */
+    --secondary-color: #6c757d; /* رمادي */
+    --success-color: #28a745; /* أخضر */
+    --danger-color: #dc3545; /* أحمر */
+    --warning-color: #ffc107; /* أصفر */
+    --info-color: #17a2b8; /* سماوي */
+
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --white-color: #fff;
+    --gray-100: #f8f9fa;
+    --gray-200: #e9ecef;
+    --gray-300: #dee2e6;
+    --gray-400: #ced4da;
+    --gray-500: #adb5bd;
+    --gray-600: #6c757d;
+    --gray-700: #495057;
+    --gray-800: #343a40;
+    --gray-900: #212529;
+
+    --font-main: 'Tajawal', sans-serif; /* أو Cairo */
+    --font-arabic: 'Cairo', sans-serif; /* أو Tajawal */
+
+    --header-bg: var(--white-color);
+    --footer-bg: var(--dark-color);
+    --footer-text-color: var(--gray-400);
+
+    --border-radius: 8px;
+    --box-shadow-light: 0 2px 5px rgba(0,0,0,0.1);
+    --box-shadow-medium: 0 4px 10px rgba(0,0,0,0.15);
+
+    --transition-speed: 0.3s;
+}
+
+/* Reset & Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    line-height: 1.7;
+    color: var(--gray-700);
+    background-color: var(--light-color);
+    direction: rtl; /* لغة عربية */
+    overflow-x: hidden; /* منع ظهور شريط تمرير أفقي */
+}
+
+.container {
+    max-width: 1200px; /* عرض أقصى للحاوية */
+    margin: 0 auto; /* توسيط الحاوية */
+    padding: 0 20px; /* مسافة داخلية على الجوانب */
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color var(--transition-speed) ease;
+}
+a:hover {
+    color: var(--dark-color);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-arabic); /* استخدام خط عربي للعناوين */
+    line-height: 1.3;
+}
+h2 { font-size: 2.5rem; text-align: center; margin-bottom: 2rem; color: var(--gray-800); }
+h3 { font-size: 1.5rem; color: var(--gray-800); }
+
+img {
+    display: block; /* منع مسافة بيضاء أسفل الصورة */
+    max-width: 100%; /* جعل الصور متجاوبة */
+    height: auto;
+}
+
+.btn { /* الأنماط الأساسية للأزرار */
+    display: inline-flex; /* لمحاذاة الأيقونة مع النص */
+    align-items: center;
+    gap: 8px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all var(--transition-speed) ease;
+    box-shadow: var(--box-shadow-light);
+}
+
+/* أنماط الأزرار حسب اللون */
+.btn-primary { background-color: var(--primary-color); color: var(--white-color); }
+.btn-primary:hover { background-color: #0056b3; transform: translateY(-2px); box-shadow: var(--box-shadow-medium); }
+
+.btn-secondary { background-color: var(--gray-500); color: var(--white-color); }
+.btn-secondary:hover { background-color: var(--gray-600); transform: translateY(-2px); box-shadow: var(--box-shadow-medium); }
+
+.btn-danger { background-color: var(--danger-color); color: var(--white-color); }
+.btn-danger:hover { background-color: #c82333; transform: translateY(-2px); box-shadow: var(--box-shadow-medium); }
+
+.btn-add-to-cart { /* زر إضافة للسلة */
+    background-color: var(--success-color);
+    color: var(--white-color);
+    padding: 10px 15px;
+    font-size: 0.9rem;
+}
+.btn-add-to-cart:hover {
+    background-color: #218838;
+}
+
+/* رسالة التحميل */
+.loading-message {
+    text-align: center;
+    padding: 30px;
+    font-size: 1.2rem;
+    color: var(--gray-600);
+}
+
+/* تنسيق الأقسام (Sections) */
+section {
+    padding: 60px 0;
+}
+/* تلوين خلفيات الأقسام بالتناوب */
+section:nth-of-type(even) {
+    background-color: var(--white-color);
+}
+section:nth-of-type(odd) {
+    background-color: var(--light-color);
+}
+
+/* Classes لإخفاء أو إظهار العناصر حسب حجم الشاشة */
+.desktop-only { display: block; } /* مرئي على الأجهزة الكبيرة */
+.mobile-only { display: none; } /* مخفي افتراضيًا، يُظهر في الجوال */
+
+/* عنصر مخفي */
+.hidden { display: none !important; }
+
+/* تأثير التمرير السلس للروابط */
+html {
+    scroll-behavior: smooth;
+}
+

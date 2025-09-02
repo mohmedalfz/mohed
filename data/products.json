@@ -1,0 +1,34 @@
+[
+    {
+        "id": "prod_001",
+        "name": "ساعة أنيقة",
+        "description": "ساعة فاخرة مع سماعة بلوتوث مجانية.",
+        "price": 10.00,
+        "imageUrl": "img/product2.jpg",
+        "category": "إلكترونيات"
+    },
+    {
+        "id": "prod_002",
+        "name": "سماعات رأس احترافية",
+        "description": "صوت نقي وتصميم مريح للاستخدام الطويل.",
+        "price": 4.00,
+        "imageUrl": "img/product1.jpg",
+        "category": "إلكترونيات"
+    },
+    {
+        "id": "n3",
+        "name": "سماعات أذن لاسلكية",
+        "description": "صغيرة الحجم، مثالية للتنقل.",
+        "price": 6.00,
+        "imageUrl": "img/product4.jpg",
+        "category": "إلكترونيات"
+    },
+    {
+        "id": "prod_004",
+        "name": "ساعة فاخرة وغلاف S25",
+        "description": "أناقة تلائم هاتفك.",
+        "price": 15.00,
+        "imageUrl": "img/product3.jpg",
+        "category": "ملحقات"
+    }
+]
